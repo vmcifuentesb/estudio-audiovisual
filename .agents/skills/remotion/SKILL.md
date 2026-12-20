@@ -214,9 +214,14 @@ Toda composición de Remotion debe implementar como mínimo este arsenal visual 
    cd remotion && npx tsc --noEmit
    ```
    *(Prohibido usar `Math.random()` o clases `transition-*` de CSS que causen parpadeo).*
-2. **Auditoría Visual de Stills (`npx remotion still` + `read_file`)**:
-   - Renderizar al menos 3–5 stills de escenas clave y revisarlos visualmente con `read_file` para garantizar que ningún titular se divida en dos líneas por accidente (`whitespace-nowrap`) y que la jerarquía 3D sea legible.
-3. **Render Final a 60 FPS y Verificación con `ffprobe`**:
+2. **Ley de Legibilidad Móvil & Anti-Plantilla (Obligatorio en `1080×1920`)**:
+   - **Tamaño mínimo absoluto:** `>= 46px` para cualquier texto visible (titulares `100–240px`, datos macro `160–360px`, captions/apoyo `50–76px`). Prohibido texto de `12–28px` dentro de pantallas falsas o tarjetas.
+   - **Cero badges genéricos** (`NUEVA APP`, `PASO 01`, cajitas de tiendas) salvo petición expresa del usuario.
+   - **Cero pantallas completas saturadas:** usar **Tipografía Monumental (`AL-01`)**, **Macro-UI de 1 solo gesto (`AL-02`)**, **Póster Deportivo / Risograph (`AL-03`)** o **Metáfora Visual (`AL-04`)** según [`biblioteca_prompts/07-app-launch-database/`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/README.md).
+   - **Cero esqueleto compartido entre opciones:** nunca reciclar el mismo header HUD, mismas tarjetas redondeadas y misma caja inferior de subtítulos al crear múltiples estilos.
+3. **Auditoría Visual de Stills (`npx remotion still` + `read_file`)**:
+   - Renderizar al menos 4–6 stills de escenas clave y revisarlos visualmente con `read_file` aplicando la **Prueba del Brazo Extendido** (¿el 100% del texto se lee al instante en un teléfono de 6 pulgadas?). Corregir cualquier solapamiento, texto pequeño o aspecto genérico antes del render final.
+4. **Render Final a 60 FPS y Verificación con `ffprobe`**:
    ```bash
    cd remotion && npx remotion render src/index.ts <CompositionId> ../videos_completados/verticales/<Nombre>.mp4
    ```

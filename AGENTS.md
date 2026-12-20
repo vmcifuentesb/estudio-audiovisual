@@ -136,7 +136,17 @@ Queda **estrictamente prohibido** entregar videos planos, diapositivas estática
 6. **Física 100% Determinista a 60 FPS**:
    - Prohibido usar `transition-*` o `@keyframes` no deterministas en Remotion.
 7. **Sincronización Rítmica & Visualizadores Reactivos**:
-   - Cortes, flashes de inversión y acentos clavados en los transientes del audio, acompañados de micro-ecualizadores o barras de progreso reactivas.
+   - Cortes, flashes de inversión y acentos clavados en los transientes del audio.
+
+### 4.1.b Ley de Legibilidad Móvil & Anti-Plantilla (OBLIGATORIA en `9:16` y App Launches)
+> **Referencia oficial:** [`biblioteca_prompts/07-app-launch-database/mobile-readability-law.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/mobile-readability-law.md) y catálogo [`biblioteca_prompts/07-app-launch-database/README.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/README.md).
+
+Todo video vertical (`1080×1920`) se consume en un teléfono (~390px físicos de ancho). Para evitar diseños genéricos e ilegibles:
+1. **Tamaño Mínimo Absoluto (`>= 46px`):** Queda **ESTRICTAMENTE PROHIBIDO** usar texto menor a `44–46px` en `1080×1920` (incluyendo textos dentro de pantallas simuladas). Titulares hero: `100px–240px`; datos macro: `160px–360px`; captions/apoyo: `50px–76px`.
+2. **Cero Badges ni Píldoras Decorativas:** No agregar etiquetas genéricas tipo `NUEVA APP`, `PASO 01`, `CALENDARIO` ni cajitas genéricas de `App Store / Google Play` salvo petición expresa del usuario.
+3. **Cero Pantallas Falsas Llenas de Texto Chico:** Nunca dibujar un formulario o dashboard completo con 15 textos diminutos. Usar **Tipografía Monumental (`AL-01`)**, **Macro-UI de 1 solo gesto gigante (`AL-02`)**, **Póster Deportivo / Risograph (`AL-03`)** o **Metáfora Visual (`AL-04`)**.
+4. **Máximo 1 Foco Visual por Escena:** Nunca competir con cabecera HUD + tarjetas + badges + caja pesada de subtítulos al mismo tiempo. En videos sin voz en off, integrar el texto/caption como parte del arte.
+5. **Cero Plantillas Repetidas entre Opciones:** Al entregar múltiples opciones creativas, cada una debe tener **arquitectura visual, ritmo, composición y tratamiento tipográfico radicalmente distintos** (nunca el mismo esqueleto SaaS con distinto fondo).
 
 ### 4.2 Protocolo de Auditoría Obligatoria del Agente (Pre-Delivery QA Checklist)
 Antes de entregar cualquier video al usuario, el agente **DEBE** auditar su propio trabajo ejecutando estos 5 pasos:
@@ -144,8 +154,8 @@ Antes de entregar cualquier video al usuario, el agente **DEBE** auditar su prop
    - Remotion: `cd remotion && npx tsc --noEmit && npm run lint`
    - HyperFrames: `cd hyperframe && npm run check`
    - Motion Canvas: `cd motion-canvas && npm run check`
-2. **Inspección Visual de Stills (`npx remotion still` / snapshots + `read_file`)**:
-   - Revisar visualmente al menos 3–5 fotogramas representativos de distintas escenas para garantizar legibilidad, márgenes, ausencia de saltos de línea indeseados (`whitespace-nowrap`) y fidelidad cromática con `brand.md`.
+2. **Inspección Visual de Stills (`npx remotion still` / snapshots + `read_file`) — Prueba del Brazo Extendido**:
+   - Revisar visualmente al menos 4–6 fotogramas representativos y verificar que el **100% de los textos** se lea sin esfuerzo al tamaño de un teléfono real (`>= 46px`), sin badges genéricos no solicitados, sin saltos de línea indeseados (`whitespace-nowrap`) y con dirección de arte genuina fiel a `brand.md`. Si algún texto se ve pequeño o el diseño luce genérico, **corregir antes de renderizar el MP4**.
 3. **Auditoría de los 7 Pilares Super Motion + `/motion-design`**:
    - Confirmar que ninguna escena luce plana y que los tiempos/easings corresponden a la personalidad de la marca.
 4. **Validación Técnica del MP4 Final (`ffprobe`)**:

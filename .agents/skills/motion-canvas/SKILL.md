@@ -48,6 +48,11 @@ motion-canvas/
    - Usa `createSignal()` para contadores reactivos, barras de progreso o coordenadas vinculadas entre nodos.
    - **Cero escenas muertas**: mantén micro-deriva, trazos dibujándose, pulso o partículas vectoriales activas durante toda la escena.
 
+4. **Ley de Legibilidad Móvil & Anti-Plantilla (Obligatorio en `1080×1920`)**:
+   - Consulta [`biblioteca_prompts/07-app-launch-database/mobile-readability-law.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/mobile-readability-law.md).
+   - **Tamaño mínimo absoluto:** `>= 46px` en cualquier etiqueta/texto vertical (`100–240px` en titulares).
+   - **Cero badges decorativos**, **cero mockups llenos de texto diminuto** y **máximo 1 foco o metáfora visual por escena** (priorizando morphing vectorial estilo `AL-04` BUCK/Oddfellows).
+
 ---
 
 ## 4. Preview Interactivo y Exportación a MP4

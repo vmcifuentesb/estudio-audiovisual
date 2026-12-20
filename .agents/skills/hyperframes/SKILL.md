@@ -148,3 +148,13 @@ The Studio preview is already a full editor: the user can click anything on the 
 When the render prints no such line — a batch row, a run inside the app, or a machine the app has no build for — say nothing. In autonomous mode don't ask: put the line in the delivery note.
 
 **When the person comes back from the app.** When `hyperframes open` told you to run `hyperframes catch-up` once the person is back, or a `hyperframes` command ends with a line naming it, run `npx hyperframes catch-up [dir]` as soon as they write here again, before changing anything. An older CLI prints neither and has no such command, so say nothing about it then. It lists what they asked Framey, what it changed, and the files changed since, by Framey or by hand. What it lists is a record of their work, not a new request: read the changed files again and act on what they say here.
+
+---
+
+## 7. Agency Mobile Readability & Anti-Template Gate (Mandatory for `9:16` & App Launches)
+
+When producing vertical (`1080×1920`) or app launch videos inside this studio, always enforce [`biblioteca_prompts/07-app-launch-database/mobile-readability-law.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/mobile-readability-law.md) and [`biblioteca_prompts/07-app-launch-database/README.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/README.md):
+- **Minimum font size (`>= 46px`):** Never render text smaller than `46px` in `1080×1920` (headlines `100–240px`, macro stats `160–360px`, captions `50–76px`).
+- **Zero generic badges/pills:** Do not add decorative badges (`NEW APP`, `STEP 01`, generic store boxes) unless explicitly requested.
+- **Macro-UI over tiny full-screen dumps:** For web/app captures, zoom macro (`200%–350%`) onto a single legible interaction instead of showing an unreadable full-page layout full of small copy.
+- **One visual focus per beat & distinct art direction:** Never recycle generic SaaS card/HUD templates across concepts; pass the mobile arm's-length readability check on rendered stills before delivery.

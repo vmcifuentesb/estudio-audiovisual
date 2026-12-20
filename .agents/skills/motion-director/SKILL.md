@@ -78,7 +78,10 @@ Antes de implementar las escenas en el motor seleccionado, carga [`motion-design
 Ningún video puede entregarse si no iguala o supera la calidad cinética de [`remotion/src/ShowreelVictorCifuentes.tsx`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/remotion/src/ShowreelVictorCifuentes.tsx):
 
 1. **Verificación de Tipos/Lint del Motor**: `tsc --noEmit` / `eslint` / `hyperframes check` sin errores.
-2. **Inspección Visual de Stills**: revisar al menos 3–5 fotogramas clave con `read_file` para validar contraste, jerarquía 3D, márgenes seguros y cero saltos de línea accidentales (`whitespace-nowrap`).
-3. **Los 7 Pilares Super Motion**: energía cinética continua (cero frames muertos), cámara/profundidad 3D o vectorial multicapa (3 planos Z), tipografía escultórica, aleatoriedad determinista y sincronización rítmica.
+2. **Inspección Visual de Stills + Prueba de Legibilidad Móvil Real**: revisar al menos 4–6 fotogramas clave con `read_file` aplicando [`mobile-readability-law.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/mobile-readability-law.md):
+   - **Cero textos ilegibles en móvil:** prohibido cualquier texto `< 46px` en `1080×1920` (incluso dentro de mockups de UI). Si el video requiere mostrar producto, usar **Macro-UI (1 solo gesto gigante)**, nunca pantallas llenas de texto chico.
+   - **Cero badges / píldoras genéricas** y **cero moldes SaaS repetidos** entre opciones (sin barras HUD idénticas ni cajitas de tiendas salvo que el cliente las pida).
+   - **Máximo 1 foco visual por golpe** y **cero saltos de línea accidentales** (`whitespace-nowrap`).
+3. **Los 7 Pilares Super Motion + Dirección de Arte Genuina**: energía cinética continua (cero frames muertos), dirección de arte inspirada en [`biblioteca_prompts/07-app-launch-database/`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/README.md) (Kinetic Strobe, Macro-UI Cinema, Póster Deportivo/Risograph, Metáfora Táctil, etc.), aleatoriedad determinista y sincronización rítmica.
 4. **Validación MP4 (`ffprobe`)**: confirmar resolución, `60 fps` y audio correcto en `videos_completados/verticales/` o `videos_completados/horizontales/`.
 5. **Registro Obligatorio en `historial_estilos.md`**: añadir la fila del nuevo video en el historial de la marca activa para que el próximo video vuelva a ser visualmente distinto.

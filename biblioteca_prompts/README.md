@@ -15,6 +15,7 @@ Esta biblioteca proporciona especificaciones técnicas, directivas visuales, reg
 | **04** | **Web Showcase** | [`landing-page-scan.md`](./04-web-showcase-flyover/landing-page-scan.md) | HyperFrames | 16:9 / 9:16 | 20s – 45s |
 | **05** | **Data Storytelling** | [`metrics-growth-counter.md`](./05-data-storytelling/metrics-growth-counter.md) | Remotion / HyperFrames | 16:9 / 9:16 | 15s – 25s |
 | **06** | **Super Motion 3D (Estándar Mínimo)** | [`swiss-kinetic-3d-showreel.md`](./06-super-motion-3d/swiss-kinetic-3d-showreel.md) | Remotion | 9:16 / 16:9 | 15s – 30s |
+| **07** | **App Launch Database (8 Estilos Artísticos + Ley Móvil)** | [`07-app-launch-database/README.md`](./07-app-launch-database/README.md) | Remotion / HyperFrames / Motion Canvas | 9:16 (Mobile-First) / 16:9 | 15s – 30s |
 
 ---
 

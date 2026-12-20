@@ -38,7 +38,9 @@ Cuando `trend-scout` realice investigación web (`search_web`) de tendencias vir
 
 ---
 
-## 3. Matriz de 12 Arquetipos Artísticos Distintivos
+## 3. Matriz de 12 Arquetipos Artísticos Distintivos (+ Base de Datos App Launch `AL-01`–`AL-08`)
+
+> **Obligatorio para lanzamientos de apps móviles (`9:16`):** Revisa siempre primero la **Base de Datos de Diseños Artísticos de App Launch** ([`biblioteca_prompts/07-app-launch-database/README.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/README.md)) y la **Ley de Legibilidad Móvil** ([`mobile-readability-law.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/mobile-readability-law.md)): **mínimo `46px`**, **0 badges genéricos**, **1 solo foco visual por golpe** y **cero moldes SaaS repetidos**.
 
 `trend-scout` selecciona y combina de esta matriz para garantizar que **dos videos consecutivos de la misma marca nunca repitan lenguaje visual**. Todos son adaptables a cualquier paleta HEX y tipografía de marca.
 
