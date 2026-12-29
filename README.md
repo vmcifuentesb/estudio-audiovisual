@@ -2,7 +2,25 @@
 
 Edición de video, animación, producción 3D y gestión de marcas desde un mismo proyecto. Integra Estudio de Cine, FORMA y App Motion Designers. El repositorio contiene el gestor, las guías, las plantillas y el código reutilizable. Las dependencias de cada motor se preparan al usarlo.
 
-## Primeros pasos
+## ¿Qué puedo pedirle al estudio?
+
+Empieza con una idea, una referencia o una carpeta de archivos. Indica dónde se verá el video y qué debe recordar quien lo vea. El estudio puede proponer los planos y elegir las herramientas.
+
+> Con estas grabaciones de pantalla, crea un reel de 20 segundos para lanzar mi app. Abre con el resultado, muestra dos gestos en primer plano y termina con el logo. Quiero una versión vertical y otra horizontal, ambas con subtítulos.
+
+| Si quieres… | Puedes pedir… |
+|---|---|
+| Editar un reel | «Analiza el ritmo de esta referencia y monta mis clips con cortes similares». |
+| Contar una historia | «Con mis videos del viaje, arma un corto de tres minutos y conserva el sonido del lugar». |
+| Enseñar algo | «Convierte la grabación en un tutorial de TikTok. Acerca cada botón y señala el cursor». |
+| Crear motion graphics | «Anima el logo y explica estos datos con gráficos en movimiento». |
+| Mostrar un producto en 3D | «Usa el modelo adjunto para mostrar cómo encajan las piezas y termina con un giro de cámara». |
+| Preparar una campaña | «A partir de esta ficha de marca y este catálogo, crea una plantilla y prueba dos productos». |
+| Crear tomas con IA | «Escribe un guion de planos para Google Flow y monta los clips cuando los importe». La generación directa requiere un servicio adicional. |
+
+**[Abrir el manual de uso](MANUAL.md)** · [Biblioteca de ideas](biblioteca_prompts/README.md) · [Herramientas disponibles](plugins/catalogo.json)
+
+## Primeros pasos técnicos
 
 Con Python 3.11 o posterior, desde la raíz del repositorio
 
