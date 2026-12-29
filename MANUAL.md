@@ -62,7 +62,7 @@ Si partes de fotos, especifica qué vistas o medidas tienes. Un modelo nuevo pue
 
 ## Generar tomas nuevas con IA
 
-El estudio puede crear gráficos y escenas 3D desde cero. Para generar video a partir de una descripción o una foto con un modelo de IA se necesita un generador. El [plugin de Google Flow](FLOW.md) prepara la solicitud sin conexión. El envío está desactivado hasta que instales el proveedor y conectes tu cuenta.
+El estudio puede crear gráficos y escenas 3D desde cero. Para generar video a partir de una descripción o una foto con un modelo de IA se necesita un generador. El estudio puede usar [Google Flow en el navegador](FLOW.md) con tu sesión y los créditos de tu cuenta. Puedes pedir una vista previa del texto y los ajustes antes de generar.
 
 ### Ejemplo de un anuncio de café de 15 segundos
 
@@ -80,7 +80,7 @@ Una instrucción para la primera toma podría ser «Plano general vertical de un
 2. Genera las tomas en [Google Flow](https://support.google.com/flow/answer/16353334?hl=es-419) y guarda los clips en la carpeta del proyecto.
 3. Pide al estudio que seleccione los fragmentos, iguale el color, mezcle el sonido y exporte el anuncio.
 
-**Para automatizarlo**, pide una vista previa del plano con el [noveno plugin](FLOW.md). Tras activar FlowAGENT Pro, el estudio puede solicitar un clip por MCP. Autoriza el uso de créditos solo después de revisar el texto, el modelo y las imágenes. Otra vía es implementar un plugin para la [API oficial de generación de video de Google](https://ai.google.dev/gemini-api/docs/video). Esta opción genera clips mediante la API y no implica acceso a tus proyectos de Flow. Antes de enviar material de clientes, revisa los permisos, el tratamiento de los archivos y el coste.
+**Para hacerlo desde el chat**, pide «Usa $google-flow en el navegador y prepara un plano del amanecer». FlowAGENT Pro es una alternativa opcional para el cliente MCP. Autoriza el uso de créditos solo después de revisar el texto, el modelo y las imágenes. Otra vía es implementar un plugin para la [API oficial de generación de video de Google](https://ai.google.dev/gemini-api/docs/video). Esta opción genera clips mediante la API y no implica acceso a tus proyectos de Flow. Antes de enviar material de clientes, revisa los permisos, el tratamiento de los archivos y el coste.
 
 ## Qué puedes agregar al estudio
 

@@ -2,6 +2,16 @@
 
 [Portada](README.md) · [Manual](MANUAL.md)
 
+## Desde el navegador (opción predeterminada)
+
+Pide «Usa $google-flow para preparar una toma vertical de una finca de café al amanecer. Muéstrame el pedido y el coste antes de generar».
+
+La [skill del estudio](.agents/skills/google-flow/SKILL.md) usa la interfaz web de [Google Flow](https://labs.google/fx/tools/flow). Inicia sesión tú mismo en la pestaña que abre el asistente. El acceso depende de que Google acepte ese navegador. El estudio puede revisar las opciones disponibles, preparar la toma y, con autorización, solicitarla con los créditos de tu cuenta. La disponibilidad de descarga depende del navegador.
+
+## Alternativa opcional por terminal
+
+Los comandos de terminal que siguen corresponden al adaptador MCP. Su estado es independiente de la sesión en el navegador.
+
 El estudio incluye un cliente MCP para FlowAGENT. El proveedor, la extensión de Chrome y la licencia se obtienen por separado. El cliente arranca el servidor MCP por entrada y salida estándar cuando se solicita una operación. No registra un servidor global en Codex.
 
 ## Pruébalo sin cuenta ni créditos

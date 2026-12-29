@@ -16,7 +16,7 @@ Empieza con una idea, una referencia o una carpeta de archivos. Indica dónde se
 | Crear motion graphics | «Anima el logo y explica estos datos con gráficos en movimiento». |
 | Mostrar un producto en 3D | «Usa el modelo adjunto para mostrar cómo encajan las piezas y termina con un giro de cámara». |
 | Preparar una campaña | «A partir de esta ficha de marca y este catálogo, crea una plantilla y prueba dos productos». |
-| Crear tomas con IA | «Escribe un guion de planos para Google Flow y monta los clips cuando los importe». El [plugin de Google Flow](FLOW.md) permite preparar el pedido sin conexión. El envío requiere activación. |
+| Crear tomas con IA | «Escribe un guion de planos para Google Flow y monta los clips cuando los importe». Usa [Google Flow desde el navegador](FLOW.md) con tu cuenta. |
 
 **[Abrir el manual de uso](MANUAL.md)** · [Biblioteca de ideas](biblioteca_prompts/README.md) · [Herramientas disponibles](plugins/catalogo.json)
 
@@ -34,7 +34,7 @@ Estos pasos no descargan motores. Para trabajar con Codex, describe el resultado
 
 ## Plugins bajo demanda
 
-El noveno plugin, [Google Flow](FLOW.md), requiere instalación explícita. La vista previa local no usa créditos.
+La [skill de Google Flow](.agents/skills/google-flow/SKILL.md) utiliza el navegador. Solo la alternativa MCP requiere instalar FlowAGENT.
 
 | Trabajo | Primer uso | Requisito previo |
 |---|---|---|
@@ -45,7 +45,7 @@ El noveno plugin, [Google Flow](FLOW.md), requiere instalación explícita. La v
 | Canvas 2D | python cine.py canvas dibujo.js | Node con npm |
 | Blender, Cycles y Pillow | python cine.py forma sample Proyectos/Producto_01/3D/plan.json --blend escena.blend | uv |
 | Análisis visual | python cine.py opencv analisis.py | uv |
-| Video generativo en Google Flow | python cine.py flow estado | [FlowAGENT Pro y Chrome](FLOW.md) para enviar |
+| Video generativo en Google Flow | Pide «Abre Flow y prepara una toma» | [Sesión de Google Flow](FLOW.md) y créditos disponibles |
 | Análisis de movimiento | python cine.py reanimate compare --help | Bun y Git |
 
 Usa Node 24 con npm para los motores web. Python y los requisitos previos se instalan por separado. El gestor consulta el [catálogo](plugins/catalogo.json) y reutiliza instalaciones compatibles. La primera ejecución puede necesitar Internet. Los motores pueden requerir navegadores, fuentes o recursos externos. Separa las dependencias Node por motor para evitar conflictos y comparte el entorno Python 3.11 entre OpenCV y Blender. Las bibliotecas que cada motor incorpora internamente pueden coexistir en distintas versiones.

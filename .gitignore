@@ -35,6 +35,7 @@
 !/.agents/skills/
 /.agents/skills/*
 !/.agents/skills/director-creativo/
+!/.agents/skills/google-flow/
 !/.agents/skills/motion-graphics-3d/
 !/.agents/skills/motion-design/
 !/.agents/skills/motion-canvas/

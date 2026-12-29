@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Flow"
+  short_description: "Prepara y genera clips desde Flow en el navegador"
+  default_prompt: "Usa $google-flow para preparar una toma vertical en el navegador y mostrarme el coste antes de generar."
