@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Motion Designers Studio — Agency CLI (Dual-Mode: Multi-Brand & Single-Brand Export)
+ * Estudio Audiovisual — Agency CLI (Dual-Mode: Multi-Brand & Single-Brand Export)
  * Cero dependencias externas. Compatible con Node.js >= 20.
  */
 
+import {execFileSync} from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
 
-const CONFIG_PATH = path.join(ROOT_DIR, "agency.config.json");
+const CONFIG_PATH = path.join(ROOT_DIR, ".marca-local.json");
 const TEMPLATE_DIR = path.join(ROOT_DIR, "marcas", "_template");
 
 const EXCLUDED_DIR_NAMES = new Set([
@@ -28,15 +29,15 @@ const EXCLUDED_DIR_NAMES = new Set([
 
 function printUsage() {
   console.log(`
-Motion Designers Studio — Agency CLI
+Estudio Audiovisual — Agency CLI
 
 Comandos disponibles:
   node scripts/agency-cli.mjs new-brand <slug> [--name "Nombre Comercial"]
       Crea una nueva marca en marcas/<slug>/ a partir de marcas/_template/.
 
   node scripts/agency-cli.mjs switch-single-brand <slug>
-      Activa el modo Single-Brand en este repo copiando marcas/<slug>/ hacia brand/
-      y actualizando agency.config.json.
+      Activa el modo Single-Brand en este repo usando marcas/<slug>/
+      sin duplicar su ficha.
 
   node scripts/agency-cli.mjs switch-multi-brand
       Vuelve a activar el modo Multi-Marca en agency.config.json (conserva marcas/).
@@ -51,18 +52,8 @@ Comandos disponibles:
 }
 
 function readConfig() {
-  if (!fs.existsSync(CONFIG_PATH)) {
-    return {
-      agencyName: "Motion Designers Studio",
-      mode: "multi-brand",
-      singleBrandDir: "brand",
-      multiBrandDir: "marcas",
-      engines: ["remotion", "hyperframe", "motion-canvas"],
-      inspirationSourcesFile: "fuentes_inspiracion.md",
-      antiRepetitionWindow: 3,
-    };
-  }
-  return JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
+  const source = fs.existsSync(CONFIG_PATH) ? CONFIG_PATH : path.join(ROOT_DIR,"agency.config.json");
+  return JSON.parse(fs.readFileSync(source,"utf8"));
 }
 
 function writeConfig(config, targetPath = CONFIG_PATH) {
@@ -161,19 +152,14 @@ function cmdSwitchSingleBrand(args) {
     process.exit(1);
   }
 
-  const destBrandDir = path.join(ROOT_DIR, "brand");
-  if (fs.existsSync(destBrandDir)) {
-    fs.rmSync(destBrandDir, { recursive: true, force: true });
-  }
-  copyDirFiltered(srcBrandDir, destBrandDir);
-
   const config = readConfig();
+  config.singleBrandDir = "marcas/"+slug;
   config.mode = "single-brand";
   config.activeBrandSlug = slug;
   writeConfig(config);
 
   console.log(`✅ Modo Single-Brand activado para "${slug}".`);
-  console.log(`   • Ficha activa en: brand/brand.md`);
+  console.log(`   • Ficha activa en: marcas/${slug}/brand.md`);
   console.log(`   • Para volver al modo multi-marca: node scripts/agency-cli.mjs switch-multi-brand`);
 }
 
@@ -181,8 +167,9 @@ function cmdSwitchMultiBrand() {
   const config = readConfig();
   config.mode = "multi-brand";
   delete config.activeBrandSlug;
+  config.singleBrandDir = "brand";
   writeConfig(config);
-  console.log(`✅ Modo Multi-Marca activado en agency.config.json.`);
+  console.log(`✅ Modo Multi-Marca activado en .marca-local.json.`);
 }
 
 function cmdExportBrandRepo(args) {
@@ -211,29 +198,13 @@ function cmdExportBrandRepo(args) {
   }
   fs.mkdirSync(targetDir, { recursive: true });
 
-  const rootFilesToCopy = [
-    "AGENTS.md",
-    "README.md",
-    "fuentes_inspiracion.md",
-    ".gitignore",
-  ];
-  for (const file of rootFilesToCopy) {
-    const srcFile = path.join(ROOT_DIR, file);
-    if (fs.existsSync(srcFile)) {
-      fs.copyFileSync(srcFile, path.join(targetDir, file));
-    }
-  }
-
-  const dirsToCopy = [
-    ".agents",
-    "biblioteca_prompts",
-    "scripts",
-    "remotion",
-    "hyperframe",
-    "motion-canvas",
-  ];
-  for (const dir of dirsToCopy) {
-    copyDirFiltered(path.join(ROOT_DIR, dir), path.join(targetDir, dir));
+  // Solo fuentes versionadas. Evita copiar la galería y otros clientes.
+  const files = execFileSync("git",["ls-files","-z"],{cwd:ROOT_DIR,encoding:"utf8"}).split("\0");
+  for (const file of files.filter(Boolean)) {
+    if (file.startsWith("marcas/") || file==="agency.config.json") continue;
+    const out = path.join(targetDir,file);
+    fs.mkdirSync(path.dirname(out),{recursive:true});
+    fs.copyFileSync(path.join(ROOT_DIR,file),out);
   }
 
   // Incluir plantilla limpia de marcas y copiar la marca seleccionada como brand/
@@ -243,28 +214,22 @@ function cmdExportBrandRepo(args) {
   );
   copyDirFiltered(srcBrandDir, path.join(targetDir, "brand"));
 
-  // Carpetas vacías para entregables finales
-  const vertDir = path.join(targetDir, "videos_completados", "verticales");
-  const horizDir = path.join(targetDir, "videos_completados", "horizontales");
-  fs.mkdirSync(vertDir, { recursive: true });
-  fs.mkdirSync(horizDir, { recursive: true });
-  fs.writeFileSync(path.join(vertDir, ".gitkeep"), "", "utf8");
-  fs.writeFileSync(path.join(horizDir, ".gitkeep"), "", "utf8");
-
   const config = readConfig();
   config.mode = "single-brand";
+  config.singleBrandDir = "brand";
+  delete config.activeBrandSlug;
   config.exportedFrom = slug;
   writeConfig(config, path.join(targetDir, "agency.config.json"));
 
   console.log(`✅ Repositorio portable de la agencia exportado para "${slug}":`);
   console.log(`   • Destino: ${targetDir}`);
   console.log(`   • Modo configurado: single-brand (brand/brand.md)`);
-  console.log(`   • Siguiente paso: instala dependencias en los motores que uses (ej. cd remotion && npm install)`);
+  console.log(`   • Siguiente paso: python cine.py plugins`);
 }
 
 function cmdStatus() {
   const config = readConfig();
-  const hasSingleBrand = fs.existsSync(path.join(ROOT_DIR, "brand", "brand.md"));
+  const hasSingleBrand = fs.existsSync(path.join(ROOT_DIR, config.singleBrandDir, "brand.md"));
   const marcasDir = path.join(ROOT_DIR, "marcas");
   const brands = fs.existsSync(marcasDir)
     ? fs
@@ -275,7 +240,7 @@ function cmdStatus() {
 
   console.log(`🎬 ${config.agencyName}`);
   console.log(`   • Modo configurado: ${config.mode}`);
-  console.log(`   • brand/brand.md presente: ${hasSingleBrand ? "Sí" : "No"}`);
+  console.log(`   • ${config.singleBrandDir}/brand.md presente: ${hasSingleBrand ? "Sí" : "No"}`);
   console.log(`   • Marcas en marcas/: ${brands.length ? brands.join(", ") : "(ninguna aún)"}`);
   console.log(`   • Motores: ${(config.engines || []).join(", ")}`);
   console.log(`   • Ventana anti-repetición: ${config.antiRepetitionWindow} videos`);

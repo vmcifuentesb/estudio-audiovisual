@@ -2,7 +2,7 @@
 name: motion-canvas
 description: >-
   Especialista en Motion Canvas (TypeScript + HTML5 Canvas + Generadores + @motion-canvas/ffmpeg).
-  Úsalo cuando el Motion Director elija Motion Canvas para explainers técnicos, diagramas
+  Úsalo cuando el Director creativo elija Motion Canvas para explainers técnicos, diagramas
   vectoriales, morphing geométrico fluido, bloques de código animados o narrativas sincronizadas
   por eventos de voz (waitUntil).
 ---
@@ -40,8 +40,8 @@ motion-canvas/
 
 ## 3. Patrones Fundamentales de Animación
 
-1. **Coreografía Obligatoria (`/motion-design`)**: Antes de definir tiempos y curvas (`easeOutCubic`, `easeInOutExpo`, `spring`), consulta [`motion-design`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/.agents/skills/motion-design/SKILL.md) para adaptar el peso y velocidad a la personalidad de la marca (`Premium`, `Playful`, `Corporate`, `Energetic`).
-2. **Identidad de Marca**: Importa los HEX y tipografías exactos desde `brand/brand.md` (Modo Single-Brand) o `marcas/<slug>/brand.md` (Modo Multi-Marca).
+1. **Coreografía Obligatoria (`/motion-design`)**: Antes de definir tiempos y curvas (`easeOutCubic`, `easeInOutExpo`, `spring`), consulta [`motion-design`](../../../.agents/skills/motion-design/SKILL.md) para adaptar el peso y velocidad a la personalidad de la marca (`Premium`, `Playful`, `Corporate`, `Energetic`).
+2. **Identidad de Marca**: Importa los HEX y tipografías exactos desde `<singleBrandDir>/brand.md` (Modo Single-Brand) o `marcas/<slug>/brand.md` (Modo Multi-Marca).
 3. **Generadores y Concurrencia**:
    - Usa `yield* all(...)` para animar múltiples propiedades en paralelo (nunca animaciones secuenciales aburridas de una sola cosa a la vez).
    - Usa `yield* chain(...)` y `yield* delay(0.08, ...)` para *stagger* coreografiado.
@@ -49,7 +49,7 @@ motion-canvas/
    - **Cero escenas muertas**: mantén micro-deriva, trazos dibujándose, pulso o partículas vectoriales activas durante toda la escena.
 
 4. **Ley de Legibilidad Móvil & Anti-Plantilla (Obligatorio en `1080×1920`)**:
-   - Consulta [`biblioteca_prompts/07-app-launch-database/mobile-readability-law.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/mobile-readability-law.md).
+   - Consulta [`biblioteca_prompts/07-app-launch-database/mobile-readability-law.md`](../../../biblioteca_prompts/07-app-launch-database/mobile-readability-law.md).
    - **Tamaño mínimo absoluto:** `>= 46px` en cualquier etiqueta/texto vertical (`100–240px` en titulares).
    - **Cero badges decorativos**, **cero mockups llenos de texto diminuto** y **máximo 1 foco o metáfora visual por escena** (priorizando morphing vectorial estilo `AL-04` BUCK/Oddfellows).
 
@@ -61,10 +61,10 @@ A diferencia de Remotion o HyperFrames (que exportan por CLI directo), Motion Ca
 
 ```bash
 # 1. Verificación de tipos TypeScript (obligatorio antes de renderizar)
-cd motion-canvas && npm run check
+python cine.py motion-canvas check
 
 # 2. Iniciar el editor visual interactivo (http://localhost:9000)
-cd motion-canvas && npm run dev
+python cine.py motion-canvas
 ```
 
 ### Pasos de Exportación Final:
@@ -72,6 +72,6 @@ cd motion-canvas && npm run dev
 2. En **Video Settings**, configura la resolución exacta (`1080x1920` para vertical 9:16 o `1920x1080` para horizontal 16:9), `60 fps` y el **Exporter: Video (FFmpeg)**.
 3. Haz clic en **Render**.
 4. Mueve o guarda el archivo `.mp4` final en:
-   - `videos_completados/verticales/<nombre>.mp4` (9:16)
-   - `videos_completados/horizontales/<nombre>.mp4` (16:9)
+   - `Proyectos/<nombre>/Exportaciones/<nombre>.mp4` (9:16)
+   - `Proyectos/<nombre>/Exportaciones/<nombre>.mp4` (16:9)
 5. Verifica el `.mp4` con `ffprobe` y registra la entrega en el `historial_estilos.md` de la marca activa.

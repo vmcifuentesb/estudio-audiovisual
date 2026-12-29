@@ -1,0 +1,10 @@
+{
+  "remotion": {"dir":"remotion","package":"@remotion/cli","bin":"remotion","uso":"React, Three.js y Lottie"},
+  "motion-canvas": {"dir":"motion-canvas","package":"vite","bin":"vite","uso":"Diagramas, vectores y explicaciones"},
+  "hyperframes": {"dir":"plugins/hyperframes","package":"hyperframes","bin":"hyperframes","uso":"Animación HTML y GSAP"},
+  "canvas": {"dir":"plugins/canvas","package":"@napi-rs/canvas","uso":"Dibujo programático en Node"},
+  "ffmpeg": {"dir":"plugins/ffmpeg","package":"@ffmpeg-installer/ffmpeg","uso":"Edición, audio y FFprobe"},
+  "forma": {"python":{"bpy":"4.3.0","numpy":"1.26.4","pillow":"13.0.0"},"uso":"Blender, Cycles y producción 3D"},
+  "opencv": {"python":{"opencv-python-headless":"4.10.0.84","numpy":"1.26.4"},"uso":"Análisis visual"},
+  "reanimate": {"repo":"https://github.com/NiazMorshed2007/reanimate.git","revision":"3f7a55a2986a84ca2173e86ee9127eefe31d046d","uso":"Comparación y captura"}
+}

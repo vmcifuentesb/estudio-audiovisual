@@ -1,8 +1,8 @@
 # 06. Super Motion 3D — Swiss Kinetic Showreel (Golden Benchmark)
 
 > **Estado**: 🏆 **Estándar Mínimo Oficial del Estudio (QA Baseline)**
-> **Implementación de Referencia**: [`remotion/src/ShowreelVictorCifuentes.tsx`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/remotion/src/ShowreelVictorCifuentes.tsx)
-> **Entregable de Referencia**: [`videos_completados/verticales/VictorCifuentes_SuperMotion.mp4`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/videos_completados/verticales/VictorCifuentes_SuperMotion.mp4)
+> **Implementación de Referencia**: [`remotion/src/ShowreelVictorCifuentes.tsx`](../../remotion/src/ShowreelVictorCifuentes.tsx)
+> **Entregable de Referencia**: [`videos_completados/verticales/VictorCifuentes_SuperMotion.mp4`](../../videos_completados/verticales/VictorCifuentes_SuperMotion.mp4)
 
 ---
 

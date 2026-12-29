@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx --yes hyperframes@0.8.167 preview",
-    "check": "npx --yes hyperframes@0.8.167 check",
-    "render": "npx --yes hyperframes@0.8.167 render",
-    "publish": "npx --yes hyperframes@0.8.167 publish"
+    "dev": "python ../cine.py hyperframes preview hyperframe",
+    "check": "python ../cine.py hyperframes check hyperframe",
+    "render": "python ../cine.py hyperframes render hyperframe",
+    "publish": "python ../cine.py hyperframes publish hyperframe"
   }
 }

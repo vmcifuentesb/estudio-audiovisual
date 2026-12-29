@@ -1,9 +1,9 @@
 {
-  "agencyName": "Motion Designers Studio",
+  "agencyName": "Estudio Audiovisual",
   "mode": "multi-brand",
   "singleBrandDir": "brand",
   "multiBrandDir": "marcas",
-  "engines": ["remotion", "hyperframe", "motion-canvas"],
+  "engines": ["remotion", "hyperframes", "motion-canvas"],
   "inspirationSourcesFile": "fuentes_inspiracion.md",
   "antiRepetitionWindow": 3
 }

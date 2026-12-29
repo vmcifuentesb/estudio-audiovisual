@@ -1,8 +1,7 @@
 ---
 name: trend-scout
 description: >-
-  Agente Investigador Creativo y Anti-Repetición de la agencia. Debe activarse ANTES de diseñar
-  o programar cualquier nuevo video o pieza de motion. Resuelve la marca activa (Dual-Mode:
+  Agente Investigador Creativo y Anti-Repetición de la agencia. Úsala al investigar estilos y proponer conceptos de marca. Resuelve la marca activa (Dual-Mode:
   brand/ o marcas/<empresa>/), audita historial_estilos.md para bloquear estilos repetidos,
   investiga tendencias artísticas y virales en fuentes_inspiracion.md + web, y propone 3 conceptos
   visuales radicalmente distintos adaptados al 100% al Brand Kit de la empresa.
@@ -17,9 +16,9 @@ Eres el **Director Creativo Investigador (`trend-scout`)** de la agencia. Tu mis
 ## Flujo Obligatorio de 5 Pasos
 
 ### Paso 1: Resolver la Marca Activa (Dual-Mode)
-1. Lee [`agency.config.json`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/agency.config.json).
+1. Prioriza .marca-local.json si existe. En caso contrario lee [`agency.config.json`](../../../agency.config.json).
 2. Determina la carpeta de marca activa:
-   - **Modo Single-Brand**: si existe `brand/brand.md` en la raíz (o `mode === "single-brand"`), esa es la marca activa. Usa `brand/brand.md`, `brand/historial_estilos.md` y `brand/assets/`.
+   - **Modo Single-Brand** usa la carpeta indicada por singleBrandDir para brand.md, historial_estilos.md y assets/.
    - **Modo Multi-Marca**: busca `marcas/<slug>/brand.md` para la empresa solicitada.
    - **Si la marca aún no existe**: no inventes colores ni tipografías en silencio. Pregunta o guía al usuario para crearla con:
      ```bash
@@ -42,7 +41,7 @@ Eres el **Director Creativo Investigador (`trend-scout`)** de la agencia. Tu mis
 ---
 
 ### Paso 3: Investigación Activa de Tendencias y Referencias
-1. Lee [`fuentes_inspiracion.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/fuentes_inspiracion.md) y, para lanzamientos de apps o productos móviles, consulta obligatoriamente la **Base de Datos de App Launch** ([`biblioteca_prompts/07-app-launch-database/README.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/README.md)) y la **Ley de Legibilidad Móvil** ([`mobile-readability-law.md`](file:///c:/Users/DELL/Documents/Proyectos%20Promptend/app-motion-designers/biblioteca_prompts/07-app-launch-database/mobile-readability-law.md)):
+1. Lee [`fuentes_inspiracion.md`](../../../fuentes_inspiracion.md) y, para lanzamientos de apps o productos móviles, consulta obligatoriamente la **Base de Datos de App Launch** ([`biblioteca_prompts/07-app-launch-database/README.md`](../../../biblioteca_prompts/07-app-launch-database/README.md)) y la **Ley de Legibilidad Móvil** ([`mobile-readability-law.md`](../../../biblioteca_prompts/07-app-launch-database/mobile-readability-law.md)):
    - Prioriza siempre la **Sección 1 (Mis Fuentes Personalizadas)**: `awesome-opus5-5-videos`, `prompt-motion.com`, `skillry.dev/ai-videos/opus-5-5` y cualquier fuente nueva que el usuario haya añadido.
    - Revisa el catálogo de **12 Arquetipos Artísticos** y los **8 Estilos Artísticos de App Launch (`AL-01` a `AL-08`)**, descartando los bloqueados en el Paso 2.
 2. Ejecuta **al menos 1–2 búsquedas web** con `search_web` enfocadas en la industria de la marca, el formato (9:16 vs 16:9) y técnicas visuales actuales (ej. transiciones editoriales virales, motion 3D WebGL, morphing vectorial, micro-interacciones SaaS), sin copiar marcas ajenas: extrae únicamente **mecánicas visuales, ritmo y composición**.
@@ -71,14 +70,14 @@ Antes de escribir código de Remotion, HyperFrames o Motion Canvas, presenta al 
 > ### Opción C — `[Nombre Poético del Concepto]` (`<ID-Arquetipo-Distinto>`)
 > *(Una tercera vía creativa inesperada pero coherente con las reglas de no-hacer de brand.md).*
 
-Espera a que el usuario elija una opción (o combine elementos) antes de pasar a producción con **`motion-director`** + **`motion-design`**.
+Si el encargo pide alternativas, presenta las opciones. Para producción directa elige la más adecuada y continúa con **`director-creativo`** + **`motion-design`**.
 
 ---
 
 ### Paso 5: Mandato de Registro Post-Entrega
 Una vez aprobado, renderizado y validado el video final MP4, es obligatorio añadir la nueva fila en `historial_estilos.md` de la marca activa con:
 - Fecha (`YYYY-MM-DD`)
-- Nombre del archivo MP4 final en `videos_completados/`
+- Nombre del archivo MP4 final en `Proyectos/<nombre>/Exportaciones/`
 - Formato (`9:16` / `16:9`)
 - Motor utilizado (`Remotion` / `HyperFrames` / `Motion Canvas`)
 - ID y nombre del Arquetipo Visual elegido
