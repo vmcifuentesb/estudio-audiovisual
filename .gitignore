@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/AGENTS.md
+!/cine.py
+!/package.json
+!/package-lock.json
+!/.agents/
+!/.agents/skills/
+!/.agents/skills/motion-graphics-3d/
+!/.agents/skills/director-creativo/
+node_modules/
+__pycache__/
+*.pyc
+.env*

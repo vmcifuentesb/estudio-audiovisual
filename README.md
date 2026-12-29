@@ -1,32 +1,52 @@
-# Motion Graphics 3D · FORMA
+# Estudio de Cine
 
-Skill en español para convertir una idea en un video 3D editable. El agente prepara el guion y los modelos, anima las piezas en Blender, comprueba el encuadre y exporta un MP4. Incluye un estudio de iluminación, materiales, una plantilla de cámara y un ejemplo de planificación para montar una PC en 40 segundos.
+Un espacio de producción para trabajar con animación 3D, gráficos 2D, análisis de referencias, montaje y sonido. La guía [Director creativo](.agents/skills/director-creativo/SKILL.md) coordina el trabajo con Codex. [Motion Graphics 3D · FORMA](.agents/skills/motion-graphics-3d/SKILL.md) sigue disponible de forma independiente.
 
-## Uso con Codex o Antigravity
+## Empezar
 
-Clona este repositorio y abre su carpeta raíz como proyecto. La skill sigue la estructura de [Codex](https://developers.openai.com/codex/skills/) y [Antigravity](https://antigravity.google/docs/skills/). Para añadirla a otro proyecto copia la carpeta completa [.agents/skills/motion-graphics-3d](.agents/skills/motion-graphics-3d) a la ruta equivalente. Inicia una nueva sesión.
+Desde la raíz del estudio, con Python disponible, ejecuta lo siguiente.
 
-```text
-Usa $motion-graphics-3d para explicar en 15 segundos cómo funciona una cámara.
-Quiero un corte transversal del objetivo, rótulos en español y el proyecto editable.
-```
+~~~sh
+python cine.py doctor
+python cine.py nuevo Producto_01
+python cine.py forma plan Proyectos/Producto_01/3D/ejemplo-pc.json
+python cine.py galeria
+~~~
 
-El agente necesita acceso local a la carpeta de trabajo y a un entorno de ejecución. El ejemplo de PC es un plan JSON. Cada video requiere construir sus propios modelos y movimientos.
+Abre Proyectos.html para buscar y reproducir los MP4 locales. La galería conserva las rutas de los proyectos anteriores. Omite referencias internas, segmentos partN y carpetas de dependencias. Vuelve a generarla después de cada entrega.
 
-## Entorno reproducible
+Cada proyecto nuevo incluye un brief, referencias, 3D, gráficos, audio, montaje y exportaciones. Copia el ejemplo a plan.json y adapta los planos al guion. El ejemplo describe nueve planos y 1200 fotogramas a 30 fps. Los modelos y movimientos se crean para cada producción.
 
-- Python 3.11, bpy 4.3.0, NumPy anterior a 2 y Pillow para la escena. FFmpeg y ffprobe en PATH para exportar.
-- Opcionalmente usa uv para aislar las dependencias. Si deseas una fuente específica, define FORMA_FONT con la ruta de un archivo local autorizado. En ausencia de Arial Bold se utiliza la tipografía integrada de Blender.
-- Importa estudio.py únicamente en un proceso de Blender independiente. Inicializa una escena vacía y descarta la sesión en memoria.
+## Instalación en otro equipo
 
-Para revisar el ejemplo desde la raíz, sin ejecutar Blender, usa
+Instala Python, uv, Node.js 22 o superior, FFmpeg y ffprobe. En Windows, desde PowerShell, ejecuta una vez
 
-```sh
-python .agents/skills/motion-graphics-3d/scripts/production.py plan .agents/skills/motion-graphics-3d/references/pc.json
-```
+~~~powershell
+uv venv --python 3.11 .venv
+uv pip install --python .venv/Scripts/python.exe bpy==4.3.0 "numpy<2" pillow opencv-python-headless==4.10.0.84
+npm ci
+~~~
 
-El resultado esperado son nueve planos y 1200 fotogramas a 30 fps. El [flujo completo](.agents/skills/motion-graphics-3d/SKILL.md) describe cómo muestrear, reanudar, codificar y verificar. Al cambiar geometría, materiales o cámara abre una carpeta de versión nueva para evitar reutilizar fotogramas antiguos.
+En macOS y Linux usa .venv/bin/python. Para comparar referencias instala también Bun y [Reanimate](https://github.com/NiazMorshed2007/reanimate) con sus dependencias en .local/reanimate o en ~/.codex/skills/reanimate. Sigue las instrucciones del autor para la captura con navegador. Para usar las guías de [HyperFrames](https://github.com/heygen-com/hyperframes) instala sus skills en el agente. El CLI de HyperFrames y Canvas se instalan con npm ci. La generación de voz, música y efectos depende de los servicios disponibles en el agente.
 
-## Licencia
+## Herramientas
 
-[MIT](LICENSE). Los programas y recursos de terceros conservan sus propias licencias.
+| Comando | Uso |
+|---|---|
+| python cine.py doctor | Comprueba los módulos y ejecutables |
+| python cine.py forma --help | Planificación, muestras, render reanudable, codificación y verificación |
+| python cine.py python escena.py | Ejecuta Python con Blender, Pillow, NumPy y OpenCV |
+| python cine.py hyperframes --help | Composición y animación HTML |
+| python cine.py canvas escena.js | Ejecuta Node con Canvas disponible desde el proyecto |
+| python cine.py reanimate frames --help | Extrae fotogramas de referencia |
+| python cine.py reanimate compare --help | Compara fotogramas y tiempos |
+| python cine.py ffmpeg -version | Motor de montaje y mezcla |
+| python cine.py ffprobe -show_streams entrega.mp4 | Inspecciona video y audio |
+
+Los argumentos de archivo se resuelven desde la raíz del repositorio. Usa una carpeta de versión nueva al cambiar cámara, materiales o geometría. Importa [estudio.py](.agents/skills/motion-graphics-3d/assets/estudio.py) solo en un proceso independiente porque inicializa una escena vacía. FORMA_FONT permite indicar una fuente local autorizada.
+
+## Código y archivos locales
+
+Se conserva el historial de motion-graphics-3d. El repositorio distribuye las herramientas y la documentación. La galería, las producciones, los entornos y los recursos de clientes se mantienen locales. Para respaldarlos hay que copiar también sus carpetas fuera de Git.
+
+[Licencia MIT](LICENSE). Las herramientas externas y los recursos de terceros conservan sus licencias.

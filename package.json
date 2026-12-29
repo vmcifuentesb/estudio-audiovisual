@@ -1,0 +1,8 @@
+{
+  "name": "estudio-de-cine",
+  "private": true,
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "hyperframes": "0.10.81"
+  }
+}
