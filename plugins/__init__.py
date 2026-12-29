@@ -41,6 +41,9 @@ def re_scripts():
 
 def ready(name):
     spec = CAT[name]
+    if name=="flow":
+        from .flow import installed
+        return installed()
     if name=="ffmpeg" and all(shutil.which(tool) for tool in ("ffmpeg","ffprobe")):
         return True
     if name=="reanimate":
@@ -62,7 +65,10 @@ def install(name):
         raise ValueError(f"{name} no estÃ¡ instalado. Desactiva CINE_OFFLINE para descargarlo.")
     print("Preparando",name,flush=True)
     spec = CAT[name]
-    if "python" in spec:
+    if name=="flow":
+        from .flow import prepare
+        prepare()
+    elif "python" in spec:
         if not PY.exists():
             sp.run(["uv","venv","--python","3.11",ROOT/".venv"],check=True)
         sp.run(["uv","pip","install","--python",PY,*[f"{k}=={v}" for k,v in spec["python"].items()]],check=True)

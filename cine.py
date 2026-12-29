@@ -33,6 +33,7 @@ def doctor():
         "ffmpeg":["ffmpeg","-version"],
         "remotion":["remotion","versions"],
         "motion-canvas":["motion-canvas","check"],
+        "flow":["flow","probar"],
     }
     errors = 0
     for name,cmd in checks.items():
@@ -130,6 +131,9 @@ def main():
     args = a.args
     if a.accion == "doctor":
         return doctor()
+    if a.accion == "flow":
+        from plugins.flow import main as flow
+        return flow(args)
     if a.accion == "galeria":
         return galeria()
     if a.accion == "nuevo":

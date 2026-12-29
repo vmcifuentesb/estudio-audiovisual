@@ -1,0 +1,48 @@
+# Google Flow · plugin 9
+
+[Portada](README.md) · [Manual](MANUAL.md)
+
+El estudio incluye un cliente MCP para FlowAGENT. El proveedor, la extensión de Chrome y la licencia se obtienen por separado. El cliente arranca el servidor MCP por entrada y salida estándar cuando se solicita una operación. No registra un servidor global en Codex.
+
+## Pruébalo sin cuenta ni créditos
+
+Desde la raíz, crea un proyecto nuevo o sustituye Cafe por uno que ya tengas.
+
+~~~sh
+python cine.py nuevo Cafe
+python cine.py flow estado
+python cine.py flow video Cafe --texto "Travelling lento sobre una finca de café al amanecer" --modelo lite --formato 9:16
+~~~
+
+El último comando muestra el pedido y su destino sin instalar, conectar ni enviar nada. También puedes pedir «Prepara una toma vertical en Flow para Cafe, muéstrame el pedido y espera mi aprobación». Para animar una imagen guarda el archivo en Proyectos/Cafe/Referencias y añade por ejemplo `--imagen taza.png`. El cliente admite una imagen inicial y un clip por pedido.
+
+## Por qué se eligió FlowAGENT
+
+Ambos proveedores son independientes de Google. La comparación se basa en sus declaraciones y en una revisión estática parcial del paquete de FlowAGENT 1.4.14. No se ha auditado una sesión real ni verificado que el código de la tienda coincida con el incluido en el paquete.
+
+| Aspecto | FlowAGENT | MCP for Google Flow |
+|---|---|---|
+| Conexión | Servidor local y extensión que actúa sobre la pestaña de Flow | Extensión y servidor remoto de Prime Automator |
+| Datos | El proveedor declara que las instrucciones y archivos circulan entre equipo, navegador y Google | El servicio conserva órdenes recientes con texto, estado, nombres de referencias y vistas previas de imágenes |
+| Condiciones | La generación por MCP requiere Pro | El control por IA requiere Pro o prueba habilitada |
+| Riesgo relevante | Permisos de depuración, descargas y almacenamiento en Chrome. El puente local admite solicitudes de extensiones | Un intermediario adicional procesa las órdenes y mantiene conexiones autorizadas |
+
+Se priorizó mantener los pedidos fuera de un servidor intermediario. La extensión de FlowAGENT tiene permisos potentes. El paquete consulta actualizaciones de selectores y contiene validación remota para algunas licencias aunque su política describe verificaciones locales. Usa un perfil de Chrome dedicado con solo las extensiones necesarias. Comprueba los términos y permisos vigentes antes de usar materiales de terceros.
+
+Fuentes del proveedor para [FlowAGENT](https://chromewebstore.google.com/detail/flowagent/dienlhpcdmbflfnljhpnhdackigmgacd) y su [política de privacidad](https://flowagent.master401200.workers.dev/privacy). Documentación de [MCP for Google Flow](https://chromewebstore.google.com/detail/mcp-for-google-flow/hdhdkocdjpghppjicolaapkgmmcaeooi) y su [política de privacidad](https://primeautomator.com/mcp-privacy).
+
+## Activación voluntaria
+
+1. Revisa los términos de FlowAGENT y comprueba que tu plan permite usar MCP. La licencia del conector es independiente de los créditos de Google Flow.
+2. Solo si decides instalarlo, usa Node.js 20 o superior y npm. Ejecuta `python cine.py instalar flow`. El instalador descarga el paquete del proveedor, comprueba la huella SHA-256 fijada en el catálogo e instala en .local/flow sin scripts de npm. Si la huella cambia, se detiene. La huella identifica el paquete revisado y no acredita la identidad del autor.
+3. Ejecuta `python cine.py flow probar` para comprobar la negociación MCP sin generar contenido. El diagnóstico general solo incluye esta prueba cuando hay un proveedor instalado.
+4. Añade la extensión desde la tienda indicada y activa tu licencia con el proveedor. Nunca pegues claves, cookies ni contraseñas en el chat o el repositorio. Abre [Google Flow](https://flow.google.com/) en una sola pestaña visible con la cuenta y el proyecto de destino. Compruébalos en pantalla antes de enviar.
+5. Ejecuta `python cine.py flow estado`. Con el proveedor instalado la consulta puede iniciar un puente en segundo plano en 127.0.0.1. Repite la consulta cuando la extensión esté conectada. El estado comprueba señales del puente, no certifica tu identidad ni garantiza el saldo disponible.
+
+## Envío y seguimiento
+
+Revisa el texto, la imagen, el modelo y el coste en Flow. Solo tras autorizar el uso de créditos añade `--usar-creditos` al comando de vista previa. Los modelos aceptados por el adaptador son lite, fast, quality y omni, sujetos a disponibilidad. Puedes elegir 9:16 o 16:9.
+
+El cliente solicita una sola generación y devuelve un identificador. Consulta `python cine.py flow trabajo ID` sustituyendo ID por el identificador recibido. Si hay una interrupción, revisa primero la cola en Flow para no repetir un cargo. El destino solicitado es Proyectos/Cafe/Montaje/Flow. Comprueba el archivo antes de editarlo.
+
+La variable CINE_OFFLINE=1 impide instalar o enviar solicitudes mediante este adaptador. No detiene procesos que ya estén activos ni controla el tráfico de Chrome. La licencia, el historial local y la extensión se gestionan con el proveedor.

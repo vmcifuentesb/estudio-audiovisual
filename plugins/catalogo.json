@@ -6,5 +6,6 @@
   "ffmpeg": {"dir":"plugins/ffmpeg","package":"@ffmpeg-installer/ffmpeg","uso":"Edición, audio y FFprobe"},
   "forma": {"python":{"bpy":"4.3.0","numpy":"1.26.4","pillow":"13.0.0"},"uso":"Blender, Cycles y producción 3D"},
   "opencv": {"python":{"opencv-python-headless":"4.10.0.84","numpy":"1.26.4"},"uso":"Análisis visual"},
-  "reanimate": {"repo":"https://github.com/NiazMorshed2007/reanimate.git","revision":"3f7a55a2986a84ca2173e86ee9127eefe31d046d","uso":"Comparación y captura"}
+  "reanimate": {"repo":"https://github.com/NiazMorshed2007/reanimate.git","revision":"3f7a55a2986a84ca2173e86ee9127eefe31d046d","uso":"Comparación y captura"},
+  "flow": {"uso":"Google Flow vía MCP local de FlowAGENT · requiere Pro y Chrome","version":"1.4.14","url":"https://flowagent.master401200.workers.dev/flowagent.tgz","sha256":"19e1dac8c8714a3d8cece6b9309cb0f0dee96fbb030184537310c2012592e7ff"}
 }

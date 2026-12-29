@@ -12,6 +12,8 @@
 /plugins/*
 !/plugins/__init__.py
 !/plugins/catalogo.json
+!/plugins/flow.py
+!/FLOW.md
 !/plugins/*/
 /plugins/*/*
 !/plugins/*/package.json
