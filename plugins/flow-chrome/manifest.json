@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Estudio Audiovisual · Flow",
+  "version": "1.0.0",
+  "description": "Asigna nombres de proyecto a los MP4 que ya se están descargando desde Flow.",
+  "permissions": ["downloads"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_popup": "panel.html", "default_title": "Proyectos de Flow"}
+}

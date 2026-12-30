@@ -16,7 +16,7 @@ Empieza con una idea, una referencia o una carpeta de archivos. Indica dónde se
 | Crear motion graphics | «Anima el logo y explica estos datos con gráficos en movimiento». |
 | Mostrar un producto en 3D | «Usa el modelo adjunto para mostrar cómo encajan las piezas y termina con un giro de cámara». |
 | Preparar una campaña | «A partir de esta ficha de marca y este catálogo, crea una plantilla y prueba dos productos». |
-| Crear tomas con IA | «Escribe un guion de planos para Google Flow y monta los clips cuando los importe». Usa [Google Flow desde el navegador](FLOW.md) con tu cuenta. |
+| Crear tomas con IA | «Prepara las tomas en Google Flow y guarda los MP4 descargados en el proyecto para montarlos». Consulta la [importación automática](FLOW.md#importación-automática-de-descargas) y la [extensión de Chrome](FLOW.md#extensión-local-de-chrome). |
 
 **[Abrir el manual de uso](MANUAL.md)** · [Biblioteca de ideas](biblioteca_prompts/README.md) · [Herramientas disponibles](plugins/catalogo.json)
 

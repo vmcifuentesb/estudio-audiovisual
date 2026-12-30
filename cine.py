@@ -125,10 +125,13 @@ q.oninput=filter;filter();document.addEventListener('play',e=>{for(const v of do
 def main():
     os.chdir(ROOT)
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("accion", choices=["doctor","galeria","nuevo","python","ffprobe","plugins","instalar","marcas",*plugins.CAT])
+    ap.add_argument("accion", choices=["recursos","doctor","galeria","nuevo","python","ffprobe","plugins","instalar","marcas",*plugins.CAT])
     ap.add_argument("args", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     args = a.args
+    if a.accion == "recursos":
+        from plugins.recursos import main as recursos
+        return recursos(args)
     if a.accion == "doctor":
         return doctor()
     if a.accion == "flow":

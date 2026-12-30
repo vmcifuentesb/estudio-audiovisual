@@ -8,6 +8,34 @@ Pide «Usa $google-flow para preparar una toma vertical de una finca de café al
 
 La [skill del estudio](.agents/skills/google-flow/SKILL.md) usa la interfaz web de [Google Flow](https://labs.google/fx/tools/flow). Inicia sesión tú mismo en la pestaña que abre el asistente. El acceso depende de que Google acepte ese navegador. El estudio puede revisar las opciones disponibles, preparar la toma y, con autorización, solicitarla con los créditos de tu cuenta. La disponibilidad de descarga depende del navegador.
 
+## Importación automática de descargas
+
+El gestor local revisa Descargas cada cuatro segundos mientras está activo. Requiere Python 3.11 o superior, FFmpeg y FFprobe en PATH. Si el navegador bloquea la descarga, el gestor queda a la espera del MP4 local.
+
+Para un proyecto existente, registra una frase distintiva del nombre de descarga o el identificador que aparece en el archivo. Puedes repetir `--alias`. El registro sustituye las reglas anteriores del proyecto. La resolución y la duración son filtros opcionales para todas sus tomas.
+
+```powershell
+python cine.py recursos registrar Demo_del_Rio --alias "Camera above river" --tamano 720 1280 --segundos 8
+python cine.py recursos vigilar
+```
+
+Un solo monitor atiende todos los proyectos registrados. También reconoce el nombre del proyecto en el MP4. Ignora nombres sin coincidencia o ambiguos. Elige nombres distintivos porque revisa también archivos anteriores. Puedes indicar otra carpeta con `--entrada`.
+
+Tras dos lecturas estables y la decodificación completa, guarda una copia en `Proyectos/Demo_del_Rio/Montaje/Flow/Escena_001.mp4`. El JSON contiguo registra el origen, la duración, las pistas y la huella SHA-256 para detectar duplicados dentro del proyecto. Conserva el original en Descargas.
+
+Consulta `python cine.py recursos estado` desde otra terminal. Usa `python cine.py recursos detener` para cerrar el monitor y `python cine.py recursos escanear` para una revisión puntual con el monitor detenido. Tras reiniciar Windows, vuelve a iniciar la vigilancia.
+
+### Extensión local de Chrome
+
+1. Registra el proyecto como se indica arriba. Incluye el enlace de su proyecto de Flow en `Brief.md` para reconocer archivos con nombres genéricos. Usa un único proyecto de destino por enlace.
+2. Ejecuta `python cine.py recursos extension`. Se genera una copia privada en `.local/flow-chrome` con los nombres, alias e identificadores registrados. Mantén esa carpeta fuera de Git.
+3. En Chrome abre `chrome://extensions`, activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y selecciona la carpeta generada. Comprueba el proyecto en el panel de la extensión. Tras cambiar las reglas o el código, vuelve a generar la carpeta y pulsa **Recargar** en Chrome.
+4. Con el gestor activo, inicia la descarga oficial de un MP4 en Flow. Chrome debe guardar en la misma carpeta que vigila el gestor. Comprueba la importación con `python cine.py recursos estado`.
+
+La extensión solicita el permiso de descargas, que permite observar las descargas del perfil. Solo propone un nombre para MP4 con referencia de origen de Flow, fuera de incógnito y sin otra extensión como iniciadora. Si Chrome comunica la ruta del proyecto, usa su identificador. Si solo comunica el origen, necesita un alias en el nombre. Ante conflicto o falta de referencia, conserva el nombre original. El gestor sigue aplicando sus propias reglas de nombres a los archivos locales.
+
+La extensión no inicia descargas, no lee cookies ni envía datos. No puede recuperar un archivo bloqueado o cambiar las confirmaciones del navegador. Para desactivarla, usa el interruptor en `chrome://extensions`.
+
 ## Alternativa opcional por terminal
 
 Los comandos de terminal que siguen corresponden al adaptador MCP. Su estado es independiente de la sesión en el navegador.
